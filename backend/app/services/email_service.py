@@ -4,31 +4,33 @@ import urllib.error
 import urllib.request
 
 
-def send_verification_email(to_email: str, otp_code: str) -> bool:
+def send_verification_email(to_email: str, full_name: str, otp_code: str) -> bool:
     """
     Sends a 6-digit OTP verification email via Brevo's HTTPS Transactional API.
     Falls back to console logging (Local Dev Mode) when BREVO_API_KEY is not set.
     """
     api_key = os.getenv("BREVO_API_KEY", "").strip()
     sender_email = os.getenv("SMTP_USER", "sahaya.support.verify@gmail.com").strip()
+    recipient_name = (full_name or "User").strip()
 
     if not api_key:
         print(f"[LOCAL DEV MODE] Verification OTP for {to_email}: {otp_code}")
         return True
 
-    url = "https://api.brevo.com/v3/smtp/email"
+    url = "https://brevo.com"
     payload = {
         "sender": {"name": "Sahaya Support", "email": sender_email},
-        "to": [{"email": to_email}],
+        "to": [{"email": to_email, "name": recipient_name}],
         "subject": f"{otp_code} is your Sahaya verification code",
         "htmlContent": f"""
         <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
             <h2 style="color: #7c3aed; margin-top: 0;">Verify your Sahaya account</h2>
+            <p style="color: #374151; font-size: 15px;">Hi {recipient_name},</p>
             <p style="color: #374151; font-size: 15px;">Use the 6-digit code below to complete your sign-up:</p>
             <div style="background: #f3f4f6; padding: 16px; text-align: center; border-radius: 8px; margin: 20px 0;">
                 <span style="font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #111827;">{otp_code}</span>
             </div>
-            <p style="color: #6b7280; font-size: 13px;">This code expires in 10 minutes. If you did not request this, you can safely ignore this email.</p>
+            <p style="color: #6b7280; font-size: 13px;">This code expires in 15 minutes. If you did not request this, you can safely ignore this email.</p>
         </div>
         """,
     }
