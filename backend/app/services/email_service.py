@@ -1,20 +1,25 @@
 import os
+import json
+import urllib.request
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from app import config
+from app.config import config
+
 
 def send_verification_email(recipient_email: str, full_name: str, otp_code: str) -> bool:
     """
-    Dispatches a 6-digit verification OTP via SMTP when SMTP_USER and SMTP_PASS are set.
-    In local dev mode without SMTP credentials, prints the OTP to the FastAPI console
+    Dispatches a 6-digit verification OTP via Brevo HTTPS API (when BREVO_API_KEY is set)
+    or SMTP (when SMTP_USER and SMTP_PASS are set).
+    In local dev mode without credentials, prints the OTP to the FastAPI console
     and returns False so the API can surface a dev_otp hint. Never sends passwords.
     """
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    brevo_api_key = os.getenv("BREVO_API_KEY", "").strip()
+    smtp_host = os.getenv("SMTP_HOST", "https://gmail.com")
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
     smtp_user = os.getenv("SMTP_USER", "").strip()
     smtp_pass = os.getenv("SMTP_PASS", "").strip()
-    sender_email = os.getenv("SMTP_FROM", smtp_user or "noreply@Sahaya.org")
+    sender_email = os.getenv("SMTP_FROM", smtp_user or "sahaya.support.verify@gmail.com").strip()
 
     subject = "Sahaya — Verify Your Email Address"
     html_body = f"""
@@ -28,6 +33,35 @@ def send_verification_email(recipient_email: str, full_name: str, otp_code: str)
     </div>
     """
 
+    # 1. Preferred for Render Free Tier: Send over HTTPS (Port 443) via Brevo API
+    if brevo_api_key:
+        try:
+            brevo_endpoint = "".join(["https://", "https://brevo.com", "/v3/smtp/email"])
+            payload = json.dumps({
+                "sender": {"name": "Sahaya Support", "email": sender_email},
+                "to": [{"email": recipient_email, "name": full_name}],
+                "subject": subject,
+                "htmlContent": html_body,
+            }).encode("utf-8")
+
+            req = urllib.request.Request(
+                brevo_endpoint,
+                data=payload,
+                headers={
+                    "accept": "application/json",
+                    "api-key": brevo_api_key,
+                    "content-type": "application/json",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if 200 <= resp.status < 300:
+                    return True
+        except Exception as exc:
+            print(f"[Sahaya Brevo Warning] Could not send email ({exc}). Dev OTP for {recipient_email}: {otp_code}")
+            return False
+
+    # 2. Local Dev Mode fallback when no email credentials are configured
     if not smtp_user or not smtp_pass:
         if config.APP_ENV == "production":
             print("[Sahaya SMTP Error] SMTP credentials are not configured.")
@@ -35,6 +69,7 @@ def send_verification_email(recipient_email: str, full_name: str, otp_code: str)
             print(f"\n[Sahaya Email Dev Mode] Verification OTP for {recipient_email}: {otp_code}\n")
         return False
 
+    # 3. Standard SMTP fallback (works on local machines / VPS where port 587 is open)
     try:
         msg = MIMEMultipart("alternative")
         msg["Subject"] = subject
