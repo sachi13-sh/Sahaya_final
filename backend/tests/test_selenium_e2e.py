@@ -102,8 +102,10 @@ def build_driver():
     SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
     options = webdriver.ChromeOptions()
     options.add_argument("--window-size=1366,900")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-gpu")
     return webdriver.Chrome(options=options)
-
 
 class SahayaE2ETests(unittest.TestCase):
     @classmethod
@@ -518,7 +520,10 @@ class SahayaE2ETests(unittest.TestCase):
             By.XPATH, "//button[normalize-space()='Start over']"
         ))
         self.wait.until(EC.url_contains("/finder"))
-        self.assertIn("What is happening?", self.driver.find_element(By.TAG_NAME, "body").text)
+        step_one_heading = self.wait.until(
+            EC.visibility_of_element_located((By.XPATH, "//h1[normalize-space()='What is happening?']"))
+        )
+        self.assertTrue(step_one_heading.is_displayed())
 
     def test_15_results_route_fetches_guidance_without_navigation_state(self):
         """TC-15: Direct Results visits fetch the default support guidance."""
@@ -573,9 +578,10 @@ class SahayaE2ETests(unittest.TestCase):
         account = self.create_verified_session()
         self.install_session(account, "/chat")
         self.assertTrue(self.driver.find_elements(By.CSS_SELECTOR, 'a[href="tel:112"]'))
-        self.assertIn("not saved by Sahaya", self.driver.find_element(
-            By.CSS_SELECTOR, ".chat-privacy"
-        ).text)
+        privacy = self.wait.until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, ".chat-privacy"))
+        )
+        self.assertIn("not saved by Sahaya", privacy.text)
         composer = self.driver.find_element(By.ID, "chat-message")
         send_button = self.driver.find_element(
             By.XPATH, "//form[contains(@class,'chat-composer')]//button[@type='submit']"
@@ -617,6 +623,8 @@ class SahayaE2ETests(unittest.TestCase):
 
     def test_21_admin_can_create_update_and_delete_organisation(self):
         """TC-21: Admin organisation management supports create, update and delete."""
+        from selenium.common.exceptions import StaleElementReferenceException
+
         login = api_post("/api/admin/login", {"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
         account = {"token": login["access_token"], "user": login["user"]}
         self.install_session(account, "/admin")
@@ -637,22 +645,23 @@ class SahayaE2ETests(unittest.TestCase):
         ))
 
         row_xpath = f"//tr[.//td[contains(normalize-space(),'{org_name}')]]"
-        self.wait.until(EC.visibility_of_element_located((By.XPATH, row_xpath)))
-        row = self.driver.find_element(By.XPATH, row_xpath)
-        self.safe_click(row.find_element(By.XPATH, ".//button[normalize-space()='Edit']"))
-        city = self.driver.find_element(By.ID, "org-city")
+        stale_wait = WebDriverWait(self.driver, 10, ignored_exceptions=[StaleElementReferenceException])
+
+        stale_wait.until(EC.visibility_of_element_located((By.XPATH, row_xpath)))
+        stale_wait.until(EC.element_to_be_clickable((By.XPATH, f"{row_xpath}//button[normalize-space()='Edit']"))).click()
+
+        city = stale_wait.until(EC.visibility_of_element_located((By.ID, "org-city")))
         city.clear()
         city.send_keys("Dharwad")
         self.safe_click(self.driver.find_element(
             By.XPATH, "//div[@role='dialog']//button[normalize-space()='Save']"
         ))
-        self.wait.until(lambda d: "Dharwad" in d.find_element(By.XPATH, row_xpath).text)
+        stale_wait.until(lambda d: "Dharwad" in d.find_element(By.XPATH, row_xpath).text)
 
-        row = self.driver.find_element(By.XPATH, row_xpath)
-        self.safe_click(row.find_element(By.XPATH, ".//button[normalize-space()='Delete']"))
+        stale_wait.until(EC.element_to_be_clickable((By.XPATH, f"{row_xpath}//button[normalize-space()='Delete']"))).click()
         self.wait.until(EC.alert_is_present())
         self.driver.switch_to.alert.accept()
-        self.wait.until(EC.invisibility_of_element_located((By.XPATH, row_xpath)))
+        stale_wait.until(EC.invisibility_of_element_located((By.XPATH, row_xpath)))
 
     def test_22_admin_logout_removes_session_and_protects_dashboard(self):
         """TC-22: Admin logout removes the session and prevents dashboard access."""
