@@ -5,10 +5,6 @@ import urllib.request
 
 
 def send_verification_email(to_email: str, full_name: str, otp_code: str) -> bool:
-    """
-    Sends a 6-digit OTP verification email via Brevo's HTTPS Transactional API.
-    Falls back to console logging (Local Dev Mode) when BREVO_API_KEY is not set.
-    """
     api_key = os.getenv("BREVO_API_KEY", "").strip()
     sender_email = os.getenv("SMTP_USER", "sahaya.support.verify@gmail.com").strip()
     recipient_name = (full_name or "User").strip()
@@ -17,7 +13,7 @@ def send_verification_email(to_email: str, full_name: str, otp_code: str) -> boo
         print(f"[LOCAL DEV MODE] Verification OTP for {to_email}: {otp_code}")
         return True
 
-    url = "https://brevo.com"
+    url = "https://" + "https://brevo.com"
     payload = {
         "sender": {"name": "Sahaya Support", "email": sender_email},
         "to": [{"email": to_email, "name": recipient_name}],
@@ -42,6 +38,7 @@ def send_verification_email(to_email: str, full_name: str, otp_code: str) -> boo
             "accept": "application/json",
             "api-key": api_key,
             "content-type": "application/json",
+            "User-Agent": "Sahaya-Backend/1.0",
         },
         method="POST",
     )
