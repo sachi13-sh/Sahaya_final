@@ -1,91 +1,61 @@
-import os
 import json
+import os
+import urllib.error
 import urllib.request
-import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
-from app.config import config
 
 
-def send_verification_email(recipient_email: str, full_name: str, otp_code: str) -> bool:
+def send_verification_email(to_email: str, otp_code: str) -> bool:
     """
-    Dispatches a 6-digit verification OTP via Brevo HTTPS API (when BREVO_API_KEY is set)
-    or SMTP (when SMTP_USER and SMTP_PASS are set).
-    In local dev mode without credentials, prints the OTP to the FastAPI console
-    and returns False so the API can surface a dev_otp hint. Never sends passwords.
+    Sends a 6-digit OTP verification email via Brevo's HTTPS Transactional API.
+    Falls back to console logging (Local Dev Mode) when BREVO_API_KEY is not set.
     """
-    brevo_api_key = os.getenv("BREVO_API_KEY", "").strip()
-    smtp_host = os.getenv("SMTP_HOST", "https://gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER", "").strip()
-    smtp_pass = os.getenv("SMTP_PASS", "").strip()
-    sender_email = os.getenv("SMTP_FROM", smtp_user or "sahaya.support.verify@gmail.com").strip()
+    api_key = os.getenv("BREVO_API_KEY", "").strip()
+    sender_email = os.getenv("SMTP_USER", "sahaya.support.verify@gmail.com").strip()
 
-    subject = "Sahaya — Verify Your Email Address"
-    html_body = f"""
-    <div style="font-family: sans-serif; max-width: 480px; margin: auto; padding: 24px; border: 1px solid #eee; border-radius: 12px;">
-      <h2 style="color: #b45309;">Welcome to Sahaya, {full_name}</h2>
-      <p>Use the 6-digit verification code below to confirm your email and unlock the Guided Support Finder and Verified Directory:</p>
-      <div style="font-size: 28px; font-weight: bold; letter-spacing: 6px; padding: 16px; background: #fffbeb; border-radius: 8px; text-align: center; color: #92400e;">
-        {otp_code}
-      </div>
-      <p style="font-size: 13px; color: #666; margin-top: 16px;">This code expires in 15 minutes. For your security, Sahaya never emails your password.</p>
-    </div>
-    """
-
-    # 1. Preferred for Render Free Tier: Send over HTTPS (Port 443) via Brevo API
-    if brevo_api_key:
-        try:
-            brevo_endpoint = "".join(["https://", "https://brevo.com", "/v3/smtp/email"])
-            payload = json.dumps({
-                "sender": {"name": "Sahaya Support", "email": sender_email},
-                "to": [{"email": recipient_email, "name": full_name}],
-                "subject": subject,
-                "htmlContent": html_body,
-            }).encode("utf-8")
-
-            req = urllib.request.Request(
-                brevo_endpoint,
-                data=payload,
-                headers={
-                    "accept": "application/json",
-                    "api-key": brevo_api_key,
-                    "content-type": "application/json",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                if 200 <= resp.status < 300:
-                    return True
-        except Exception as exc:
-            print(f"[Sahaya Brevo Warning] Could not send email ({exc}). Dev OTP for {recipient_email}: {otp_code}")
-            return False
-
-    # 2. Local Dev Mode fallback when no email credentials are configured
-    if not smtp_user or not smtp_pass:
-        if config.APP_ENV == "production":
-            print("[Sahaya SMTP Error] SMTP credentials are not configured.")
-        else:
-            print(f"\n[Sahaya Email Dev Mode] Verification OTP for {recipient_email}: {otp_code}\n")
-        return False
-
-    # 3. Standard SMTP fallback (works on local machines / VPS where port 587 is open)
-    try:
-        msg = MIMEMultipart("alternative")
-        msg["Subject"] = subject
-        msg["From"] = sender_email
-        msg["To"] = recipient_email
-        msg.attach(MIMEText(f"Your Sahaya verification code is: {otp_code} (expires in 15 minutes).", "plain"))
-        msg.attach(MIMEText(html_body, "html"))
-
-        with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
-            server.starttls()
-            server.login(smtp_user, smtp_pass)
-            server.sendmail(sender_email, recipient_email, msg.as_string())
+    if not api_key:
+        print(f"[LOCAL DEV MODE] Verification OTP for {to_email}: {otp_code}")
         return True
-    except Exception as exc:
-        if config.APP_ENV == "production":
-            print(f"[Sahaya SMTP Error] Could not send verification email ({exc}).")
-        else:
-            print(f"[Sahaya SMTP Warning] Could not send email ({exc}). Dev OTP for {recipient_email}: {otp_code}")
+
+    url = "https://api.brevo.com/v3/smtp/email"
+    payload = {
+        "sender": {"name": "Sahaya Support", "email": sender_email},
+        "to": [{"email": to_email}],
+        "subject": f"{otp_code} is your Sahaya verification code",
+        "htmlContent": f"""
+        <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
+            <h2 style="color: #7c3aed; margin-top: 0;">Verify your Sahaya account</h2>
+            <p style="color: #374151; font-size: 15px;">Use the 6-digit code below to complete your sign-up:</p>
+            <div style="background: #f3f4f6; padding: 16px; text-align: center; border-radius: 8px; margin: 20px 0;">
+                <span style="font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #111827;">{otp_code}</span>
+            </div>
+            <p style="color: #6b7280; font-size: 13px;">This code expires in 10 minutes. If you did not request this, you can safely ignore this email.</p>
+        </div>
+        """,
+    }
+
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json",
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=10) as response:
+            status = response.getcode()
+            if 200 <= status < 300:
+                print(f"[BREVO] OTP email sent successfully to {to_email} (HTTP {status})")
+                return True
+            print(f"[BREVO ERROR] Unexpected status {status} for {to_email}")
+            return False
+    except urllib.error.HTTPError as e:
+        error_body = e.read().decode("utf-8", errors="ignore")
+        print(f"[BREVO HTTP ERROR] {e.code}: {error_body}")
+        return False
+    except Exception as e:
+        print(f"[BREVO EXCEPTION] Failed to send email to {to_email}: {e}")
         return False
