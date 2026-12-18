@@ -13,7 +13,7 @@ def send_verification_email(to_email: str, full_name: str, otp_code: str) -> boo
         print(f"[LOCAL DEV MODE] Verification OTP for {to_email}: {otp_code}")
         return True
 
-    url = "https://" + "https://brevo.com"
+    url = "https://api.brevo.com/v3/smtp/email"
     payload = {
         "sender": {"name": "Sahaya Support", "email": sender_email},
         "to": [{"email": to_email, "name": recipient_name}],
