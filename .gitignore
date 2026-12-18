@@ -1,0 +1,40 @@
+﻿# Python / FastAPI
+backend/.venv/
+**/__pycache__/
+**/*.pyc
+*.bak
+.env
+backend/.env
+users_list.csv
+
+# Database (remove this line only if repo is private and you want it pushed)
+backend/sahaya.db
+
+# Local Edge driver binary (optional to exclude)
+backend/drivers/
+
+# Node / React
+frontend-react/node_modules/
+frontend-react/dist/
+
+# OS & local test screenshots (remove selenium_screenshots/ if you want them in the repo)
+selenium_screenshots/
+.DS_Store
+Thumbs.db
+
+# SQLite temporary journal/WAL files
+*.db-wal
+*.db-shm
+
+.env
+backend/.env
+frontend-react/.env
+.venv/
+backend/.venv/
+__pycache__/
+node_modules/
+frontend-react/node_modules/
+*.db
+*.db-shm
+*.db-wal
+selenium_screenshots/

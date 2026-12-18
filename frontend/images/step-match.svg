@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" role="img" aria-label="A ranked list of matched helplines">
+  <rect x="10" y="10" width="180" height="120" rx="18" fill="#F3EEFB"/>
+  <rect x="26" y="24" width="148" height="26" rx="9" fill="#FDECEC"/>
+  <rect x="26" y="24" width="6" height="26" rx="3" fill="#C62828"/>
+  <rect x="42" y="33" width="64" height="8" rx="4" fill="#C62828" opacity=".75"/>
+  <rect x="26" y="57" width="148" height="26" rx="9" fill="#fff"/>
+  <rect x="26" y="57" width="6" height="26" rx="3" fill="#6B4FBB"/>
+  <rect x="42" y="66" width="84" height="8" rx="4" fill="#4B2E83"/>
+  <rect x="26" y="90" width="148" height="26" rx="9" fill="#fff"/>
+  <rect x="26" y="90" width="6" height="26" rx="3" fill="#F2A7C3"/>
+  <rect x="42" y="99" width="70" height="8" rx="4" fill="#D9CCF5"/>
+  <rect x="140" y="62" width="26" height="16" rx="8" fill="#E3F4E8"/>
+  <path d="M147 70l4 4 8-8" stroke="#1B6B3A" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

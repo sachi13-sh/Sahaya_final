@@ -1,0 +1,34 @@
+:root{
+  /* colour */
+  --sky-top:#f6d5c0; --sky-bottom:#fbeee0;      /* page background gradient (top to bottom) */
+  --paper:#fffaf4;                              /* cards */
+  --sand:#f6e4d3;                               /* quiet fills, unselected tiles */
+  --ink:#3a2a33;                                /* text, primary button */
+  --ink-soft:#6b5560;                           /* secondary text */
+  --sun:#e9825b;                                /* selected state, highlights */
+  --terracotta:#c4572f;                         /* small accents, step labels */
+  --marigold:#f2c14e;                           /* warm highlight */
+  --maroon:#7a1e2c;                             /* strong accent, roof, links on hover */
+  --teal:#2f5d62;                               /* info, success-adjacent */
+  --hill-1:#c9a38c; --hill-2:#8d6b73; --hill-3:#4a3a4f;
+  --danger:#b3261e;                             /* ONLY for P0 emergency and Call 112 */
+  --line:#ead9c8;                               /* borders */
+
+  /* type */
+  --font-serif:'Noto Serif','Noto Serif Devanagari','Noto Serif Kannada',serif;
+  --font-sans:'Noto Sans','Noto Sans Devanagari','Noto Sans Kannada',system-ui,sans-serif;
+
+  /* shape and space */
+  --r-sm:10px; --r-md:14px; --r-lg:24px; --r-pill:999px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+  --shadow-card:0 10px 40px rgba(74,58,79,.20);
+}
+
+/* Sahaya-sunrise-fix: ensure hero sunrise arc renders intact without clipping */
+.hero, .hero-section, .home-hero, [class*="hero"], [class*="sunrise"] {
+    overflow: visible !important;
+}
+[class*="sunrise"] svg, svg[class*="sun"] {
+    overflow: visible !important;
+    height: auto !important;
+}

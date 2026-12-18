@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Register – Sahaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="sharedHeader"></div>
+
+  <main class="page" style="max-width:680px;">
+    <h1 class="page-title">Account Access</h1>
+    <p class="page-sub">Sign in to personalize location defaults or manage the verified directory as an administrator.</p>
+
+    <div class="tabs" style="justify-content:center;">
+      <button type="button" class="tab-btn active" id="tabLogin">Sign In</button>
+      <button type="button" class="tab-btn" id="tabRegister">Create User Account</button>
+    </div>
+
+    <div id="authAlert"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="form-card">
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="user@sahaya.org">
+        </div>
+        <div class="form-group full-width">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password">
+        </div>
+      </div>
+      <div style="margin-top:18px; text-align:center;">
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </div>
+      <div class="privacy-note-box" style="margin-top:18px;">
+        <strong>Demo Accounts:</strong><br>
+        User: <code>user@sahaya.org</code> / <code>User@Sahaya2026</code><br>
+        Admin: <code>admin@sahaya.org</code> / <code>Admin@Sahaya2026</code>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="form-card" style="display:none;">
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="regName">Full Name (or Preferred Alias)</label>
+          <input type="text" id="regName" required minlength="2" placeholder="Ananya Rao">
+        </div>
+        <div class="form-group full-width">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" required placeholder="ananya@example.com">
+        </div>
+        <div class="form-group full-width">
+          <label for="regPassword">Password (min. 8 characters)</label>
+          <input type="password" id="regPassword" required minlength="8" placeholder="Create a strong password">
+        </div>
+        <div class="form-group">
+          <label for="regAge">Age Group</label>
+          <select id="regAge">
+            <option value="minor_under_18">Under 18</option>
+            <option value="young_adult_18_25" selected>18 – 25 Years</option>
+            <option value="adult_26_60">26 – 60 Years</option>
+            <option value="senior_60_plus">Above 60 Years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regCity">City / District</label>
+          <input type="text" id="regCity" placeholder="Hubballi">
+        </div>
+        <div class="form-group full-width">
+          <label for="regState">State</label>
+          <input type="text" id="regState" placeholder="Karnataka">
+        </div>
+      </div>
+      <div style="margin-top:18px; text-align:center;">
+        <button type="submit" class="btn btn-primary">Register Account</button>
+      </div>
+    </form>
+  </main>
+
+  <div id="sharedFooter"></div>
+  <script src="js/app.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" role="img" aria-labelledby="t d">
+  <title id="t">Two women standing beside a shield with a heart</title>
+  <desc id="d">An illustration of two women standing on either side of a purple shield with a heart, with a verified helpline card, a location pin card and a 24x7 badge floating around them.</desc>
+  <!-- background shapes -->
+  <path d="M70 250C60 140 150 60 285 55C420 50 510 130 505 250C500 370 420 440 285 440C150 440 80 360 70 250Z" fill="#E9E0F9"/>
+  <circle cx="285" cy="245" r="150" fill="#DCCFF6"/>
+  <circle cx="60" cy="90" r="9" fill="#F2A7C3"/>
+  <circle cx="505" cy="395" r="12" fill="#F2A7C3"/>
+  <circle cx="520" cy="120" r="6" fill="#6B4FBB" opacity=".5"/>
+  <circle cx="35" cy="330" r="7" fill="#6B4FBB" opacity=".35"/>
+  <path d="M470 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#F7D774"/>
+  <path d="M95 175l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#F7D774"/>
+  <!-- ground -->
+  <ellipse cx="285" cy="425" rx="235" ry="16" fill="#CBB9F0" opacity=".7"/>
+
+  <!-- shield -->
+  <path d="M285 95L372 128V238C372 296 335 338 285 360C235 338 198 296 198 238V128Z" fill="#4B2E83"/>
+  <path d="M285 108L360 137V238C360 288 328 326 285 346C242 326 210 288 210 238V137Z" fill="#6B4FBB"/>
+  <path d="M285 108L360 137V238C360 288 328 326 285 346Z" fill="#7B60C9"/>
+  <path d="M285 282C246 256 248 215 274 215C281 215 285 220 285 225C285 220 289 215 296 215C322 215 324 256 285 282Z" fill="#fff"/>
+  <path d="M285 282C246 256 248 215 274 215C281 215 285 220 285 225Z" fill="#F7DDE8"/>
+
+  <!-- left woman -->
+  <g>
+    <path d="M118 335L112 420H138L142 340Z" fill="#8D5A3B"/>
+    <path d="M142 335L146 420H172L162 335Z" fill="#8D5A3B"/>
+    <path d="M104 420h36v8h-40z M144 420h34v8h-38z" fill="#4B2E83"/>
+    <path d="M96 292C96 272 110 262 132 262C154 262 170 272 170 292L184 378H82Z" fill="#F2A7C3"/>
+    <path d="M132 262C154 262 170 272 170 292L184 378H132Z" fill="#E98FB2"/>
+    <path d="M168 285C185 295 205 310 222 322" stroke="#8D5A3B" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <path d="M100 290C90 310 88 330 90 348" stroke="#8D5A3B" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <rect x="124" y="238" width="16" height="28" rx="7" fill="#8D5A3B"/>
+    <path d="M95 215C95 185 115 170 135 170C158 170 172 188 170 220C168 250 160 262 150 262L110 262C98 250 95 235 95 215Z" fill="#2B2B3A"/>
+    <ellipse cx="132" cy="222" rx="27" ry="31" fill="#8D5A3B"/>
+    <path d="M104 214C106 190 124 180 140 184C156 188 162 200 160 212C148 204 128 200 104 214Z" fill="#2B2B3A"/>
+    <circle cx="122" cy="226" r="2.6" fill="#2B2B3A"/><circle cx="142" cy="226" r="2.6" fill="#2B2B3A"/>
+    <path d="M124 238Q132 244 140 238" stroke="#2B2B3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- right woman -->
+  <g>
+    <path d="M425 335L420 420H446L448 340Z" fill="#F1C9A5"/>
+    <path d="M448 335L452 420H478L468 335Z" fill="#F1C9A5"/>
+    <path d="M411 420h36v8h-40z M451 420h34v8h-40z" fill="#2B2B3A"/>
+    <path d="M404 294C404 274 420 264 442 264C464 264 480 274 480 294L492 378H392Z" fill="#4B2E83"/>
+    <path d="M442 264C464 264 480 274 480 294L492 378H442Z" fill="#3A2269"/>
+    <path d="M404 286C390 296 360 312 345 322" stroke="#F1C9A5" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <path d="M478 288C490 308 494 330 492 350" stroke="#F1C9A5" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <path d="M416 272C430 286 454 286 468 272L470 284C454 296 430 296 414 284Z" fill="#F2A7C3"/>
+    <rect x="433" y="240" width="16" height="28" rx="7" fill="#F1C9A5"/>
+    <circle cx="441" cy="182" r="17" fill="#2B2B3A"/>
+    <path d="M410 218C410 190 424 176 442 176C462 176 474 192 472 220C470 244 458 256 441 256C424 256 410 244 410 218Z" fill="#2B2B3A"/>
+    <ellipse cx="441" cy="224" rx="26" ry="30" fill="#F1C9A5"/>
+    <path d="M415 214C418 194 432 186 446 188C460 190 466 202 466 212C452 204 432 202 415 214Z" fill="#2B2B3A"/>
+    <circle cx="431" cy="228" r="2.6" fill="#2B2B3A"/><circle cx="451" cy="228" r="2.6" fill="#2B2B3A"/>
+    <path d="M433 240Q441 246 449 240" stroke="#2B2B3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- floating card: helpline -->
+  <g>
+    <rect x="30" y="92" width="150" height="62" rx="14" fill="#fff"/>
+    <circle cx="62" cy="123" r="18" fill="#6B4FBB"/>
+    <path d="M55 116c0-2 2-3 4-2l3 3c1 1 1 2 0 3l-2 2c2 4 4 6 8 8l2-2c1-1 2-1 3 0l3 3c1 2 0 4-2 4-10 0-19-9-19-19z" fill="#fff"/>
+    <rect x="89" y="112" width="70" height="8" rx="4" fill="#4B2E83"/>
+    <rect x="89" y="127" width="48" height="7" rx="3.5" fill="#D9CCF5"/>
+  </g>
+  <!-- floating card: location -->
+  <g>
+    <rect x="388" y="78" width="140" height="62" rx="14" fill="#fff"/>
+    <path d="M422 98c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z" fill="#F2A7C3"/>
+    <circle cx="422" cy="114" r="6" fill="#fff"/>
+    <rect x="450" y="104" width="62" height="8" rx="4" fill="#4B2E83"/>
+    <rect x="450" y="119" width="42" height="7" rx="3.5" fill="#D9CCF5"/>
+  </g>
+  <!-- badge: 24x7 -->
+  <g>
+    <rect x="212" y="378" width="136" height="44" rx="22" fill="#fff"/>
+    <circle cx="238" cy="400" r="12" fill="#E3F4E8"/>
+    <path d="M232 400l5 5 9-10" stroke="#1B6B3A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="258" y="406" font-family="Poppins, Arial, sans-serif" font-size="16" font-weight="700" fill="#4B2E83">24x7</text>
+    <text x="300" y="406" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="600" fill="#1B6B3A">help</text>
+  </g>
+</svg>

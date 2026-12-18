@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard – Sahaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="sharedHeader"></div>
+
+  <main class="page">
+    <h1 class="page-title">Administrator Directory Management</h1>
+    <p class="page-sub">Verify support organisations, update contact details, and monitor anonymized navigation metrics.</p>
+
+    <div id="adminAlert"></div>
+
+    <!-- System Stats -->
+    <div id="statsGrid" class="stats-grid"></div>
+
+    <!-- Add / Edit Organisation Form -->
+    <form id="orgForm" class="form-card">
+      <h2 id="formHeading" class="section-title" style="margin-top:0;">Add New Support Organisation</h2>
+      <input type="hidden" id="editOrgId">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="orgName">Organisation Name *</label>
+          <input type="text" id="orgName" required placeholder="e.g., Sakhi One Stop Centre – Dharwad">
+        </div>
+        <div class="form-group">
+          <label for="orgCategory">Organisation Category *</label>
+          <select id="orgCategory" required>
+            <option value="Police Authorities">Police Authorities</option>
+            <option value="Women Helplines">Women Helplines</option>
+            <option value="One Stop Centres (OSCs)">One Stop Centres (OSCs)</option>
+            <option value="District Legal Services Authorities (DLSA)">District Legal Services Authorities (DLSA)</option>
+            <option value="NGOs and Women's Support Organisations">NGOs and Women's Support Organisations</option>
+            <option value="Child Protection Authorities">Child Protection Authorities</option>
+            <option value="Cybercrime Reporting Authorities">Cybercrime Reporting Authorities</option>
+            <option value="Relevant Government Support Services">Relevant Government Support Services</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="orgServiceType">Type of Service Offered *</label>
+          <input type="text" id="orgServiceType" required placeholder="e.g., 24x7 Crisis Shelter & Legal Aid">
+        </div>
+        <div class="form-group">
+          <label for="orgContact">Contact Number *</label>
+          <input type="text" id="orgContact" required placeholder="e.g., 181 or 0836-2447181">
+        </div>
+        <div class="form-group">
+          <label for="orgCity">City / District</label>
+          <input type="text" id="orgCity" placeholder="Hubballi (leave blank if National)">
+        </div>
+        <div class="form-group">
+          <label for="orgState">State</label>
+          <input type="text" id="orgState" placeholder="Karnataka (leave blank if National)">
+        </div>
+        <div class="form-group">
+          <label for="orgHours">Operating Hours</label>
+          <input type="text" id="orgHours" value="24x7">
+        </div>
+        <div class="form-group">
+          <label for="orgStatus">Verification Status *</label>
+          <select id="orgStatus">
+            <option value="verified">Verified</option>
+            <option value="pending">Pending Verification</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="orgVerifiedDate">Last Verified Date *</label>
+          <input type="date" id="orgVerifiedDate" required>
+        </div>
+        <div class="form-group">
+          <label for="orgUrl">Official Website / Reporting Link</label>
+          <input type="url" id="orgUrl" placeholder="https://...">
+        </div>
+        <div class="form-group full-width">
+          <label for="orgAddress">Address / Location</label>
+          <input type="text" id="orgAddress" placeholder="Full street or district address">
+        </div>
+        <div class="form-group full-width">
+          <label for="orgDescription">Description of Services *</label>
+          <textarea id="orgDescription" rows="2" required placeholder="Clear summary of support provided"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label for="orgSteps">Steps to Approach / Access *</label>
+          <textarea id="orgSteps" rows="2" required placeholder="Step-by-step instructions on how a user should contact or visit"></textarea>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="orgIsNational"> Pan-India / National Service</label>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="orgOpen24x7" checked> Open 24x7</label>
+        </div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn-primary" id="saveOrgBtn">Save Organisation</button>
+        <button type="button" class="btn btn-outline" id="resetFormBtn">Clear Form</button>
+      </div>
+    </form>
+
+    <!-- Directory Management Table -->
+    <h2 class="section-title">Managed Support Directory Records</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Contact</th>
+            <th>Coverage</th>
+            <th>Status</th>
+            <th>Verified Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminOrgTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="sharedFooter"></div>
+  <script src="js/app.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
