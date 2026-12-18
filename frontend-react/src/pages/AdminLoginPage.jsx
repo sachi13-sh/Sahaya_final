@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { saveStoredSession } from "../api/client";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API_BASE = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/api\/v1\/?$/, "");
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
@@ -64,7 +64,7 @@ export default function AdminLoginPage() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="admin@Sahaya.org"
+          placeholder="admin@sheconnect.org"
           style={{ width: "100%", padding: "10px 12px", marginBottom: "14px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "14px" }}
         />
 
