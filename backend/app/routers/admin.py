@@ -1,5 +1,5 @@
 from datetime import date
-from typing import Optional
+from typing import Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -33,6 +33,7 @@ class AdminOrganisationInput(BaseModel):
     is_national: bool = False
     is_verified: bool = True
     supported_categories: str = "DOMESTIC_VIOLENCE"
+    service_tier: Literal["A", "B", "C"] = "A"
     how_to_approach: Optional[str] = None
     description: Optional[str] = None
 
@@ -52,6 +53,7 @@ def _admin_organisation_response(org: SupportOrganisation):
         "is_national": org.is_national,
         "is_verified": org.verification_status == "verified",
         "supported_categories": org.category,
+        "service_tier": "A",
         "how_to_approach": org.approach_steps,
         "description": org.description,
     }

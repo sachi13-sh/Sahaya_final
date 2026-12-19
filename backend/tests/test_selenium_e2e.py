@@ -714,5 +714,56 @@ class SahayaE2ETests(unittest.TestCase):
         response.exception.close()
 
 
+
+    def _submit_admin_tier_case(self, org_name: str, tier_value: str):
+        res = api_post("/api/admin/login", {
+            "email": "admin@sahaya.org",
+            "password": "Admin@Sahaya2026",
+        })
+        admin_session = {
+            "token": res.get("token") or res.get("access_token"),
+            "user": res.get("user") or {"id": 1, "full_name": "Admin", "email": "admin@sahaya.org", "role": "admin"},
+        }
+        self.install_session(admin_session, "/admin")
+        add_btn = self.wait.until(EC.element_to_be_clickable(
+            (By.XPATH, "//button[contains(., 'Add organisation')]")
+        ))
+        self.safe_click(add_btn)
+        modal = self.wait.until(EC.presence_of_element_located((By.XPATH, "//form[.//label[contains(., 'Organisation name')]]")))
+        org_input = modal.find_element(By.XPATH, ".//label[contains(., 'Organisation name')]/following::input[1]")
+        org_input.clear()
+        org_input.send_keys(org_name)
+        tier_input = modal.find_element(By.XPATH, ".//label[contains(., 'Service tier')]/following::input[1]")
+        tier_input.clear()
+        tier_input.send_keys(tier_value)
+        helpline_input = modal.find_element(By.XPATH, ".//label[contains(., 'Helpline number')]/following::input[1]")
+        helpline_input.clear()
+        helpline_input.send_keys("181")
+        save_btn = modal.find_element(By.XPATH, ".//button[@type='submit' or contains(., 'Save')]")
+        self.safe_click(save_btn)
+
+    def test_25_admin_service_tier_valid_a_accepted(self):
+        """TC-25 (EP Valid Partition 1): Service tier 'A' is accepted and saved."""
+        unique_name = f"EP Tier A Support {int(time.time())}"
+        self._submit_admin_tier_case(unique_name, "A")
+        self.wait.until(lambda d: unique_name in d.find_element(By.TAG_NAME, "body").text)
+        self.assertIn(unique_name, self.driver.find_element(By.TAG_NAME, "body").text)
+
+    def test_26_admin_service_tier_valid_c_accepted(self):
+        """TC-26 (EP Valid Partition 2): Service tier 'C' is accepted and saved."""
+        unique_name = f"EP Tier C Support {int(time.time())}"
+        self._submit_admin_tier_case(unique_name, "C")
+        self.wait.until(lambda d: unique_name in d.find_element(By.TAG_NAME, "body").text)
+        self.assertIn(unique_name, self.driver.find_element(By.TAG_NAME, "body").text)
+
+    def test_27_admin_service_tier_invalid_d_rejected(self):
+        """TC-27 (EP Invalid Partition): Service tier 'D' is rejected with validation error."""
+        rejected_name = f"EP Tier D Rejected {int(time.time())}"
+        self._submit_admin_tier_case(rejected_name, "D")
+        alert = self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "[role='alert'], .alert-error")))
+        self.assertTrue(len(alert.text.strip()) > 0)
+        self.assertNotIn(rejected_name, self.driver.find_element(By.CSS_SELECTOR, "table").text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

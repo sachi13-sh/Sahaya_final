@@ -35,6 +35,7 @@ const EMPTY_FORM = {
   is_national: false,
   is_verified: true,
   supported_categories: 'DOMESTIC_VIOLENCE,LEGAL_RIGHTS_AID',
+  service_tier: 'A',
   how_to_approach: '',
   description: '',
 };
@@ -99,6 +100,7 @@ export function AdminPage() {
       is_national: Boolean(org.is_national),
       is_verified: Boolean(org.is_verified),
       supported_categories: org.supported_categories || '',
+      service_tier: org.service_tier || 'A',
       how_to_approach: org.how_to_approach || '',
       description: org.description || '',
     });
@@ -109,8 +111,10 @@ export function AdminPage() {
     e.preventDefault();
     setSaving(true);
     setErrorMsg('');
+    const tierClean = (form.service_tier || '').trim().toUpperCase();
     const payload = {
       ...form,
+      service_tier: tierClean,
       phone_number: form.phone_number.trim() || null,
       helpline_number: form.helpline_number.trim() || null,
       address: form.address.trim() || null,
@@ -231,6 +235,14 @@ export function AdminPage() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
+          {errorMsg && <Alert variant="error">{errorMsg}</Alert>}
+          <TextField
+            label="Service tier (A, B, or C only)"
+            value={form.service_tier}
+            onChange={(e) => setForm({ ...form, service_tier: e.target.value })}
+            placeholder="A, B, or C"
+            required
+          />
             <SelectField
               id="org-type"
               label="Service type"
